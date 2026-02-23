@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowSpend - قائمة الانتظار</title>
+<!-- Google Fonts: Cairo for Arabic support as requested -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5047fa",
+                        "background-light": "#f6f5f8",
+                        "background-dark": "#100f23",
+                        "surface-dark": "#1a1838",
+                        "surface-darker": "#111023",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "Inter", "sans-serif"],
+                        "sans": ["Cairo", "Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col antialiased selection:bg-primary/30">
+<!-- Main Container -->
+<div class="relative flex-1 flex flex-col w-full max-w-md mx-auto bg-background-light dark:bg-background-dark overflow-x-hidden shadow-2xl">
+<!-- Header Section -->
+<header class="sticky top-0 z-10 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+<div class="px-5 pt-6 pb-4">
+<div class="flex items-center justify-between mb-4">
+<button class="p-2 -mr-2 rounded-full hover:bg-slate-200 dark:hover:bg-white/5 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined !text-[28px]">arrow_forward</span>
+</button>
+<button class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-full font-bold shadow-lg shadow-primary/30 transition-all active:scale-95">
+<span class="material-symbols-outlined !text-[20px]">add</span>
+<span class="text-sm">عنصر جديد</span>
+</button>
+</div>
+<div>
+<h1 class="text-3xl font-bold text-slate-900 dark:text-white mb-1">قائمة الانتظار 🤔</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">تحكم في مشترياتك الاندفاعية، وفر فلوسك 💸</p>
+</div>
+</div>
+<!-- Filter Tabs -->
+<div class="px-5 pb-2 flex gap-3 overflow-x-auto no-scrollbar mask-gradient-r">
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold shadow-sm">الكل</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-slate-200 dark:bg-white/5 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-300 dark:hover:bg-white/10 transition-colors">جاري الانتظار</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-slate-200 dark:bg-white/5 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-300 dark:hover:bg-white/10 transition-colors">مكتمل</button>
+</div>
+</header>
+<!-- Content List -->
+<main class="flex-1 p-5 space-y-4">
+<!-- Card 1: Waiting (Purple) -->
+<div class="group relative overflow-hidden bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-slate-100 dark:border-white/5 hover:border-primary/30 transition-all">
+<div class="absolute top-0 left-0 w-1 h-full bg-purple-500"></div>
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+<span class="material-symbols-outlined !text-[14px]">calendar_today</span>
+<span>أضيف في 10 أكتوبر</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1 truncate">سماعة رأس سوني XM5</h3>
+<p class="text-primary font-bold text-base mb-3">1,200 ج.م</p>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300">
+                                إلكترونيات
+                            </span>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center shrink-0">
+<!-- Circular Progress -->
+<div class="relative size-16 flex items-center justify-center">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-white/10" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-purple-500 drop-shadow-[0_0_4px_rgba(168,85,247,0.4)]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="23, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-xs font-bold text-slate-900 dark:text-white">23</span>
+<span class="text-[8px] uppercase tracking-tighter text-slate-500 dark:text-slate-400">يوم</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
+<p class="text-xs text-slate-500 dark:text-slate-400">الدافع: شفت إعلان يوتيوب</p>
+<button class="text-sm font-bold text-primary hover:text-primary/80 transition-colors">تفاصيل</button>
+</div>
+</div>
+<!-- Card 2: Waiting (Amber/Warning) - Near End -->
+<div class="group relative overflow-hidden bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-slate-100 dark:border-white/5 hover:border-amber-500/30 transition-all">
+<div class="absolute top-0 left-0 w-1 h-full bg-amber-500"></div>
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+<span class="material-symbols-outlined !text-[14px]">calendar_today</span>
+<span>أضيف في 15 سبتمبر</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1 truncate">ماكينة قهوة اسبريسو</h3>
+<p class="text-amber-500 font-bold text-base mb-3">4,500 ج.م</p>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">
+                                منزل
+                            </span>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center shrink-0">
+<!-- Circular Progress -->
+<div class="relative size-16 flex items-center justify-center">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-white/10" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-amber-500 drop-shadow-[0_0_4px_rgba(245,158,11,0.4)]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="85, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-xs font-bold text-slate-900 dark:text-white">3</span>
+<span class="text-[8px] uppercase tracking-tighter text-slate-500 dark:text-slate-400">أيام</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Finished (Green/Success) - Action Required -->
+<div class="group relative overflow-hidden bg-emerald-50 dark:bg-emerald-900/10 rounded-xl p-5 shadow-sm border border-emerald-200 dark:border-emerald-500/30">
+<div class="absolute top-0 left-0 w-1 h-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+<div class="flex items-start justify-between gap-4 mb-3">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 mb-1">
+<span class="material-symbols-outlined !text-[16px] animate-pulse">check_circle</span>
+<span>اكتملت المدة!</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1 truncate">اشتراك نادي رياضي</h3>
+<p class="text-slate-600 dark:text-slate-300 font-medium text-sm">800 ج.م / شهر</p>
+</div>
+<div class="flex flex-col items-center justify-center shrink-0">
+<div class="relative size-12 flex items-center justify-center bg-emerald-100 dark:bg-emerald-500/20 rounded-full">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400">timer_off</span>
+</div>
+</div>
+</div>
+<div class="bg-white/50 dark:bg-black/20 rounded-lg p-3 backdrop-blur-sm">
+<p class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-3 text-center">هل لسه عايز تشتريها؟</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white py-2 rounded-lg text-sm font-bold shadow-lg shadow-emerald-500/20 transition-all active:scale-95">
+                            أيوة، هشتري
+                        </button>
+<button class="flex-1 bg-white dark:bg-white/10 hover:bg-slate-50 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 py-2 rounded-lg text-sm font-bold border border-slate-200 dark:border-white/10 transition-all active:scale-95">
+                            لأ، وفرت
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 4: Waiting (Long term) -->
+<div class="group relative overflow-hidden bg-white dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-slate-100 dark:border-white/5 hover:border-blue-500/30 transition-all">
+<div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+<span class="material-symbols-outlined !text-[14px]">calendar_today</span>
+<span>أضيف أمس</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1 truncate">ايباد برو الجديد</h3>
+<p class="text-blue-500 font-bold text-base mb-3">35,000 ج.م</p>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                                تكنولوجيا
+                            </span>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center shrink-0">
+<div class="relative size-16 flex items-center justify-center">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-200 dark:text-white/10" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-blue-500 drop-shadow-[0_0_4px_rgba(59,130,246,0.4)]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="98, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-xs font-bold text-slate-900 dark:text-white">29</span>
+<span class="text-[8px] uppercase tracking-tighter text-slate-500 dark:text-slate-400">يوم</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="sticky bottom-0 z-20 w-full bg-background-light dark:bg-surface-dark border-t border-slate-200 dark:border-white/5 px-6 pb-6 pt-3">
+<div class="flex items-center justify-between">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors !text-[26px]">home</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors !text-[26px]">account_balance_wallet</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">المحفظة</span>
+</a>
+<a class="flex flex-col items-center gap-1 group relative" href="#">
+<div class="absolute -top-10 bg-primary rounded-full p-3 shadow-lg shadow-primary/40 border-4 border-background-light dark:border-background-dark transform transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-white !text-[28px]">timer</span>
+</div>
+<div class="h-[22px]"></div> <!-- Spacer for absolute icon -->
+<span class="text-[10px] font-bold text-primary">الانتظار</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors !text-[26px]">bar_chart</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">التحليلات</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors !text-[26px]">settings</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">الإعدادات</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

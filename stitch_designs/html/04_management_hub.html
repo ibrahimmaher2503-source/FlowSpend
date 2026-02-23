@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowSpend Management Hub</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#544cf6",
+                        "background-light": "#f6f5f8",
+                        "background-dark": "#111022",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for horizontal scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto shadow-2xl overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<div class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md pt-6 pb-2">
+<div class="flex items-center justify-between px-4 pb-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">dataset</span>
+</div>
+<div>
+<h2 class="text-xl font-bold leading-tight tracking-tight">إدارة المصروفات</h2>
+<p class="text-xs text-slate-500 dark:text-slate-400">تابع اشتراكاتك وأقساطك الشهرية</p>
+</div>
+</div>
+<div class="flex items-center justify-end">
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="px-4">
+<div class="flex w-full items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="flex-1 min-w-fit px-4 py-2 rounded-lg bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 transition-all">
+                        اشتراكات
+                    </button>
+<button class="flex-1 min-w-fit px-4 py-2 rounded-lg bg-transparent text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                        أقساط
+                    </button>
+<button class="flex-1 min-w-fit px-4 py-2 rounded-lg bg-transparent text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                        تعويضات
+                    </button>
+<button class="flex-1 min-w-fit px-4 py-2 rounded-lg bg-transparent text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                        أصول
+                    </button>
+</div>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto px-4 pb-24 pt-2 space-y-6">
+<!-- Summary Card -->
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#242249] to-[#1a1834] p-6 shadow-xl border border-slate-200/5 dark:border-white/5">
+<div class="absolute right-0 top-0 -mr-6 -mt-6 h-32 w-32 rounded-full bg-primary/20 blur-2xl"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-2">
+<p class="text-slate-400 text-sm font-medium">إجمالي التكلفة الشهرية</p>
+<span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-500 ring-1 ring-inset ring-emerald-500/20">
+<span class="material-symbols-outlined text-[14px] ml-1">trending_up</span>
+                            +٥٪
+                        </span>
+</div>
+<div class="flex items-baseline gap-1">
+<h3 class="text-3xl font-bold text-white">٤٥٠</h3>
+<span class="text-sm font-medium text-slate-400">ج.م</span>
+</div>
+<div class="mt-4 flex items-center gap-2 text-xs text-slate-400">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                         يتم التحديث تلقائياً بناءً على تاريخ التجديد
+                    </div>
+</div>
+</div>
+<!-- Section Header -->
+<div class="flex items-center justify-between pt-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">اشتراكاتك النشطة</h3>
+<button class="text-xs font-bold text-primary hover:text-primary/80">عرض الكل</button>
+</div>
+<!-- Subscriptions List -->
+<div class="space-y-3">
+<!-- Netflix Card -->
+<div class="group relative flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1a1834] p-4 shadow-sm transition-all hover:border-primary/50">
+<div class="flex items-start justify-between">
+<div class="flex gap-3">
+<div class="relative flex h-12 w-12 items-center justify-center rounded-lg bg-black text-red-600 shadow-inner">
+<span class="text-xl font-bold tracking-tighter">N</span>
+</div>
+<div>
+<h4 class="text-base font-bold text-slate-900 dark:text-white">Netflix Premium</h4>
+<div class="flex items-center gap-2 mt-1">
+<span class="rounded bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-300">شهري</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">يجدد يوم ٢٥</span>
+</div>
+</div>
+</div>
+<div class="text-left">
+<p class="text-base font-bold text-slate-900 dark:text-white">٢٠٠ ج.م</p>
+</div>
+</div>
+<div class="mt-1 flex items-center justify-between border-t border-slate-100 dark:border-slate-700/50 pt-3">
+<div class="flex items-center gap-1.5">
+<span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-medium text-emerald-500">نشط</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-500">متبقي</span>
+<span class="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-500 ring-1 ring-inset ring-amber-500/20">٥ أيام</span>
+</div>
+</div>
+</div>
+<!-- Spotify Card -->
+<div class="group relative flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1a1834] p-4 shadow-sm transition-all hover:border-primary/50">
+<div class="flex items-start justify-between">
+<div class="flex gap-3">
+<div class="relative flex h-12 w-12 items-center justify-center rounded-lg bg-[#1DB954] text-white shadow-inner">
+<span class="material-symbols-outlined text-2xl">graphic_eq</span>
+</div>
+<div>
+<h4 class="text-base font-bold text-slate-900 dark:text-white">Spotify Duo</h4>
+<div class="flex items-center gap-2 mt-1">
+<span class="rounded bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-300">شهري</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">يجدد يوم ١</span>
+</div>
+</div>
+</div>
+<div class="text-left">
+<p class="text-base font-bold text-slate-900 dark:text-white">٨٠ ج.م</p>
+</div>
+</div>
+<div class="mt-1 flex items-center justify-between border-t border-slate-100 dark:border-slate-700/50 pt-3">
+<div class="flex items-center gap-1.5">
+<span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-medium text-emerald-500">نشط</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-500">متبقي</span>
+<span class="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-500 ring-1 ring-inset ring-emerald-500/20">١٢ يوم</span>
+</div>
+</div>
+</div>
+<!-- Adobe Card -->
+<div class="group relative flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1a1834] p-4 shadow-sm transition-all hover:border-primary/50">
+<div class="flex items-start justify-between">
+<div class="flex gap-3">
+<div class="relative flex h-12 w-12 items-center justify-center rounded-lg bg-[#FF0000] text-white shadow-inner">
+<span class="text-xl font-bold">A</span>
+</div>
+<div>
+<h4 class="text-base font-bold text-slate-900 dark:text-white">Adobe Creative Cloud</h4>
+<div class="flex items-center gap-2 mt-1">
+<span class="rounded bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-300">سنوي</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">يجدد ٣٠ مارس</span>
+</div>
+</div>
+</div>
+<div class="text-left">
+<p class="text-base font-bold text-slate-900 dark:text-white">١٧٠ ج.م</p>
+<p class="text-[10px] text-slate-500">متوسط شهري</p>
+</div>
+</div>
+<div class="mt-1 flex items-center justify-between border-t border-slate-100 dark:border-slate-700/50 pt-3">
+<div class="flex items-center gap-1.5">
+<span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-medium text-emerald-500">نشط</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-500">متبقي</span>
+<span class="rounded-full bg-red-500/10 px-2 py-0.5 text-xs font-medium text-red-500 ring-1 ring-inset ring-red-500/20">٢ يوم</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Header: Installments Preview -->
+<div class="flex items-center justify-between pt-6 border-t border-slate-200 dark:border-slate-800">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">أقساط مستحقة قريباً</h3>
+<button class="text-xs font-bold text-primary hover:text-primary/80">عرض الكل</button>
+</div>
+<!-- Installment Preview Card (Valu Example) -->
+<div class="relative flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1a1834] p-4 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="h-8 w-8 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">shopping_bag</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-white">أيفون ١٥ برو</h4>
+<p class="text-xs text-slate-500">فاليو - Valu</p>
+</div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">٣,٤٠٠ ج.م</span>
+</div>
+<div class="mt-2 space-y-1">
+<div class="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+<span>الدفعة ٤ من ١٢</span>
+<span>٣٣٪ مكتمل</span>
+</div>
+<div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+<div class="h-full w-1/3 rounded-full bg-primary"></div>
+</div>
+</div>
+</div>
+<!-- Bottom Hint -->
+<div class="flex items-center justify-center gap-2 py-4 text-slate-400 opacity-60">
+<span class="material-symbols-outlined text-sm">swipe_left</span>
+<p class="text-xs">اسحب لليسار لإيقاف الاشتراك مؤقتاً</p>
+</div>
+</div>
+<!-- Bottom Navigation -->
+<div class="absolute bottom-0 left-0 right-0 border-t border-slate-200 dark:border-[#242249] bg-background-light dark:bg-[#1a1834] px-4 pb-6 pt-2 z-30">
+<div class="flex justify-between items-center">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<p class="text-[10px] font-medium">الرئيسية</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl fill-current">credit_card</span>
+<p class="text-[10px] font-medium">إدارة</p>
+</a>
+<!-- Floating Add Button in Nav -->
+<div class="-mt-8 flex justify-center flex-1">
+<button class="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/40 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+</div>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">pie_chart</span>
+<p class="text-[10px] font-medium">تحليل</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">person</span>
+<p class="text-[10px] font-medium">حسابي</p>
+</a>
+</div>
+</div>
+</div>
+</body></html>

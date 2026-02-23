@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowSpend Transactions History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#5047fa",
+              "background-light": "#f6f5f8",
+              "background-dark": "#100f23",
+              "surface-dark": "#191835",
+              "text-secondary": "#918ecc",
+            },
+            fontFamily: {
+              "display": ["Cairo", "sans-serif"],
+              "body": ["Cairo", "sans-serif"],
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen font-display select-none">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl">
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-white/5">
+<div class="flex items-center justify-between px-4 py-3 pt-4">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">arrow_forward</span>
+</button>
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">المعاملات</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">search</span>
+</button>
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors relative">
+<span class="absolute top-2 left-2 w-2 h-2 bg-primary rounded-full ring-2 ring-background-light dark:ring-background-dark"></span>
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 px-4 pb-4 overflow-x-auto no-scrollbar pt-2">
+<button class="flex h-9 shrink-0 items-center justify-center px-5 rounded-xl bg-primary text-white shadow-lg shadow-primary/25 transition-transform active:scale-95">
+<span class="text-sm font-bold">الكل</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center px-4 rounded-xl bg-gray-200 dark:bg-surface-dark text-slate-600 dark:text-text-secondary border border-transparent hover:border-primary/30 transition-colors">
+<span class="text-sm font-medium">اليوم</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center px-4 rounded-xl bg-gray-200 dark:bg-surface-dark text-slate-600 dark:text-text-secondary border border-transparent hover:border-primary/30 transition-colors">
+<span class="text-sm font-medium">الأسبوع</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center px-4 rounded-xl bg-gray-200 dark:bg-surface-dark text-slate-600 dark:text-text-secondary border border-transparent hover:border-primary/30 transition-colors">
+<span class="text-sm font-medium">الشهر</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center px-4 gap-2 rounded-xl bg-gray-200 dark:bg-surface-dark text-slate-600 dark:text-text-secondary border border-transparent hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+<span class="text-sm font-medium">مطاعم</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center px-4 gap-2 rounded-xl bg-gray-200 dark:bg-surface-dark text-slate-600 dark:text-text-secondary border border-transparent hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-[18px]">work</span>
+<span class="text-sm font-medium">مشروع أ</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 py-2 pb-24">
+<!-- Date Group: Today -->
+<div class="mb-6">
+<div class="flex items-center justify-between py-3 sticky top-[130px] z-0">
+<h3 class="text-slate-500 dark:text-text-secondary text-sm font-medium">اليوم — الثلاثاء 20 يناير</h3>
+<span class="text-slate-900 dark:text-white text-sm font-bold bg-gray-200 dark:bg-surface-dark px-2 py-1 rounded-md">-٤٥٠ ج.م</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Transaction Item 1 -->
+<div class="group flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-surface-dark/50 hover:bg-gray-50 dark:hover:bg-surface-dark transition-all duration-200 border border-transparent dark:border-white/5 shadow-sm">
+<div class="flex items-start gap-4 flex-1 min-w-0">
+<div class="flex items-center justify-center w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400 shrink-0">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<p class="text-slate-900 dark:text-white font-bold text-base truncate">غداء عمل</p>
+<div class="flex flex-wrap gap-1.5 items-center">
+<span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 text-slate-500 dark:text-gray-400">مطاعم</span>
+<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-300">مشروع أ</span>
+<span class="flex items-center gap-0.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-medium">
+<span class="material-symbols-outlined text-[10px]">sync_alt</span>
+                                        هترجع ليا
+                                    </span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0 pl-1">
+<span class="text-red-500 dark:text-red-400 font-bold text-base" dir="ltr">-١٥٠ ج.م</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs">٠٢:٣٠ م</span>
+</div>
+</div>
+<!-- Transaction Item 2 -->
+<div class="group flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-surface-dark/50 hover:bg-gray-50 dark:hover:bg-surface-dark transition-all duration-200 border border-transparent dark:border-white/5 shadow-sm">
+<div class="flex items-start gap-4 flex-1 min-w-0">
+<div class="flex items-center justify-center w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 shrink-0">
+<span class="material-symbols-outlined">local_taxi</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<p class="text-slate-900 dark:text-white font-bold text-base truncate">أوبر للمكتب</p>
+<div class="flex flex-wrap gap-1.5 items-center">
+<span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 text-slate-500 dark:text-gray-400">مواصلات</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0 pl-1">
+<span class="text-red-500 dark:text-red-400 font-bold text-base" dir="ltr">-٨٥ ج.م</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs">٠٩:١٥ ص</span>
+</div>
+</div>
+<!-- Transaction Item 3 (Income) -->
+<div class="group flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-surface-dark/50 hover:bg-gray-50 dark:hover:bg-surface-dark transition-all duration-200 border border-transparent dark:border-white/5 shadow-sm">
+<div class="flex items-start gap-4 flex-1 min-w-0">
+<div class="flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<p class="text-slate-900 dark:text-white font-bold text-base truncate">تحويل بنكي</p>
+<div class="flex flex-wrap gap-1.5 items-center">
+<span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 text-slate-500 dark:text-gray-400">راتب</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0 pl-1">
+<span class="text-emerald-500 dark:text-emerald-400 font-bold text-base" dir="ltr">+٥٠٠٠ ج.م</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs">٠٨:٠٠ ص</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Date Group: Yesterday -->
+<div class="mb-6">
+<div class="flex items-center justify-between py-3 sticky top-[130px] z-0">
+<h3 class="text-slate-500 dark:text-text-secondary text-sm font-medium">أمس — الإثنين 19 يناير</h3>
+<span class="text-slate-900 dark:text-white text-sm font-bold bg-gray-200 dark:bg-surface-dark px-2 py-1 rounded-md">-٣٢٠ ج.م</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Transaction Item 4 -->
+<div class="group flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-surface-dark/50 hover:bg-gray-50 dark:hover:bg-surface-dark transition-all duration-200 border border-transparent dark:border-white/5 shadow-sm">
+<div class="flex items-start gap-4 flex-1 min-w-0">
+<div class="flex items-center justify-center w-12 h-12 rounded-xl bg-pink-100 dark:bg-pink-500/20 text-pink-600 dark:text-pink-400 shrink-0">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<p class="text-slate-900 dark:text-white font-bold text-base truncate">سوبر ماركت</p>
+<div class="flex flex-wrap gap-1.5 items-center">
+<span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 text-slate-500 dark:text-gray-400">بقالة</span>
+<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300">البيت</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0 pl-1">
+<span class="text-red-500 dark:text-red-400 font-bold text-base" dir="ltr">-٣٢٠ ج.م</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs">٠٦:٤٥ م</span>
+</div>
+</div>
+<!-- Transaction Item 5 -->
+<div class="group flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-surface-dark/50 hover:bg-gray-50 dark:hover:bg-surface-dark transition-all duration-200 border border-transparent dark:border-white/5 shadow-sm">
+<div class="flex items-start gap-4 flex-1 min-w-0">
+<div class="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 shrink-0">
+<span class="material-symbols-outlined">subscriptions</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<p class="text-slate-900 dark:text-white font-bold text-base truncate">اشتراك نتفليكس</p>
+<div class="flex flex-wrap gap-1.5 items-center">
+<span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 text-slate-500 dark:text-gray-400">ترفيه</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0 pl-1">
+<span class="text-red-500 dark:text-red-400 font-bold text-base" dir="ltr">-٢٠٠ ج.م</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs">١٠:٠٠ ص</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Date Group: Older -->
+<div class="mb-6">
+<div class="flex items-center justify-between py-3 sticky top-[130px] z-0">
+<h3 class="text-slate-500 dark:text-text-secondary text-sm font-medium">الأحد 18 يناير</h3>
+<span class="text-slate-900 dark:text-white text-sm font-bold bg-gray-200 dark:bg-surface-dark px-2 py-1 rounded-md">-١٢٠ ج.م</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Transaction Item 6 -->
+<div class="group flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-surface-dark/50 hover:bg-gray-50 dark:hover:bg-surface-dark transition-all duration-200 border border-transparent dark:border-white/5 shadow-sm">
+<div class="flex items-start gap-4 flex-1 min-w-0">
+<div class="flex items-center justify-center w-12 h-12 rounded-xl bg-cyan-100 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 shrink-0">
+<span class="material-symbols-outlined">local_cafe</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<p class="text-slate-900 dark:text-white font-bold text-base truncate">قهوة الصباح</p>
+<div class="flex flex-wrap gap-1.5 items-center">
+<span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 text-slate-500 dark:text-gray-400">مشروبات</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0 pl-1">
+<span class="text-red-500 dark:text-red-400 font-bold text-base" dir="ltr">-٤٥ ج.م</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs">٠٨:١٥ ص</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 dark:border-white/5 bg-background-light dark:bg-surface-dark max-w-md mx-auto">
+<div class="flex justify-around items-center px-2 py-2 pb-5">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary dark:text-text-secondary dark:hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">home</span>
+<span class="text-[10px] font-medium">الرئيسية</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary dark:text-white transition-colors group" href="#">
+<div class="flex items-center justify-center bg-primary/10 dark:bg-primary/20 rounded-full px-4 py-1">
+<span class="material-symbols-outlined text-2xl text-primary dark:text-primary fill-current">list_alt</span>
+</div>
+<span class="text-[10px] font-bold text-primary dark:text-white">المعاملات</span>
+</a>
+<div class="flex flex-1 flex-col items-center justify-end -mt-8">
+<button class="flex items-center justify-center w-14 h-14 bg-primary text-white rounded-full shadow-lg shadow-primary/40 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary dark:text-text-secondary dark:hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">pie_chart</span>
+<span class="text-[10px] font-medium">الميزانية</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-primary dark:text-text-secondary dark:hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">person</span>
+<span class="text-[10px] font-medium">حسابي</span>
+</a>
+</div>
+</nav>
+<!-- Background Gradient Overlay for aesthetics -->
+<div class="fixed top-0 left-0 w-full h-40 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none z-0"></div>
+</div>
+</body></html>

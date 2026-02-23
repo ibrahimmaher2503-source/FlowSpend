@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowSpend - Budgets &amp; Goals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4c42ff",
+                        "secondary": "#908dce",
+                        "background-light": "#f5f5f8",
+                        "background-dark": "#0F0E1A",
+                        "surface-dark": "#181736",
+                        "accent-teal": "#2dd4bf",
+                        "accent-purple": "#a855f7",
+                        "accent-red": "#f43f5e",
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "sans-serif"],
+                        "sans": ["Cairo", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header Section -->
+<div class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md pt-12 pb-2 px-4 border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<button class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-surface-dark transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">menu</span>
+</button>
+<h1 class="text-xl font-bold text-center flex-1">الميزانية والأهداف</h1>
+<button class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-surface-dark transition-colors relative">
+<span class="absolute top-2 right-2 w-2 h-2 bg-accent-red rounded-full"></span>
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+</button>
+</div>
+<!-- Tabs -->
+<div class="flex p-1 bg-slate-200 dark:bg-surface-dark rounded-xl">
+<button class="flex-1 py-2 text-sm font-bold rounded-lg shadow-sm bg-primary text-white transition-all">
+                الميزانية
+            </button>
+<button class="flex-1 py-2 text-sm font-medium rounded-lg text-slate-600 dark:text-secondary hover:text-slate-900 dark:hover:text-white transition-all">
+                أهداف التوفير
+            </button>
+</div>
+</div>
+<!-- Main Content: Budgets List -->
+<main class="flex-1 overflow-y-auto px-4 py-6 space-y-6 pb-24">
+<!-- Summary Card -->
+<div class="bg-gradient-to-br from-surface-dark to-[#22204b] dark:from-surface-dark dark:to-[#22204b] rounded-2xl p-6 shadow-lg border border-slate-700/50">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-secondary text-sm font-medium mb-1">الميزانية الشهرية</p>
+<h2 class="text-3xl font-bold text-white">4,500 <span class="text-lg font-normal text-secondary">ر.س</span></h2>
+</div>
+<div class="bg-primary/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-secondary">المتبقي</span>
+<span class="text-white font-bold">1,250 ر.س</span>
+</div>
+<div class="h-3 w-full bg-slate-700/50 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-l from-primary to-accent-purple w-[72%] rounded-full"></div>
+</div>
+<p class="text-xs text-secondary text-left mt-1">72% تم صرفه</p>
+</div>
+</div>
+<div class="flex justify-between items-center mt-8">
+<h3 class="text-lg font-bold text-slate-800 dark:text-white">الفئات</h3>
+<button class="text-sm text-primary font-medium hover:underline">إدارة الفئات</button>
+</div>
+<!-- Budget Item: Food -->
+<div class="bg-white dark:bg-surface-dark rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-800/50">
+<div class="flex gap-4 items-center mb-3">
+<div class="w-12 h-12 rounded-xl bg-accent-teal/10 flex items-center justify-center text-accent-teal shrink-0">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-bold text-slate-800 dark:text-white">الطعام والشراب</h4>
+<span class="text-xs font-bold text-accent-teal bg-accent-teal/10 px-2 py-1 rounded-md">جيد</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-secondary">صرفت 1,500 من 2,000 ر.س</p>
+</div>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-accent-teal w-[75%] rounded-full shadow-[0_0_10px_rgba(45,212,191,0.5)]"></div>
+</div>
+</div>
+<!-- Budget Item: Shopping -->
+<div class="bg-white dark:bg-surface-dark rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-800/50">
+<div class="flex gap-4 items-center mb-3">
+<div class="w-12 h-12 rounded-xl bg-accent-purple/10 flex items-center justify-center text-accent-purple shrink-0">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-bold text-slate-800 dark:text-white">التسوق</h4>
+<span class="text-xs font-bold text-accent-purple bg-accent-purple/10 px-2 py-1 rounded-md">انتبه</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-secondary">صرفت 850 من 1,000 ر.س</p>
+</div>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-accent-purple w-[85%] rounded-full shadow-[0_0_10px_rgba(168,85,247,0.5)]"></div>
+</div>
+</div>
+<!-- Budget Item: Transport -->
+<div class="bg-white dark:bg-surface-dark rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-800/50">
+<div class="flex gap-4 items-center mb-3">
+<div class="w-12 h-12 rounded-xl bg-accent-red/10 flex items-center justify-center text-accent-red shrink-0">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-bold text-slate-800 dark:text-white">المواصلات</h4>
+<span class="text-xs font-bold text-accent-red bg-accent-red/10 px-2 py-1 rounded-md">تجاوزت</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-secondary">صرفت 450 من 400 ر.س</p>
+</div>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-accent-red w-[100%] rounded-full shadow-[0_0_10px_rgba(244,63,94,0.5)]"></div>
+</div>
+</div>
+<!-- Goals Section Preview (Visual hint that there's more) -->
+<div class="pt-4">
+<h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4">أهدافك القادمة</h3>
+<!-- Goal Card -->
+<div class="relative overflow-hidden rounded-2xl h-40 group cursor-pointer">
+<!-- Background Image with Blur -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Scenic travel destination view with mountains" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-j7EulQgOLu9rCiVuarJutqIxO9PXjt7-bLG8zk30fzwgJ0rmCb4Kc35EOQAH0EUdF6pv4SGkHBaa4Fwc6_1XRM7ny1iTSqfWz6fqcxoNa5lbVRGNfs77JqzbPcwcnO5Uw7K0U8LMtwUBy9mAxlPhO1m02hSNjw-BlAGwXGfkMwT0SxgEjGN5Do9-mdtfM7YgUoeUZpGA-0RxzKLJ2x1NKcYu4CnkX32nqMWdYeoPFmK51HG7_8AAb-FDM7LeugTlWIiA-e-UtyOe');"></div>
+<div class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
+<div class="relative z-10 p-5 flex justify-between items-center h-full">
+<div>
+<div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full mb-3 border border-white/10">
+<span class="material-symbols-outlined text-white text-sm">flight</span>
+<span class="text-xs font-bold text-white">سفرة الصيف</span>
+</div>
+<h4 class="text-2xl font-bold text-white mb-1">12,000 ر.س</h4>
+<p class="text-sm text-slate-300">الهدف: 20,000 ر.س</p>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-white/20" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-accent-teal" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="70" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-xs font-bold text-white">60%</span>
+</div>
+</div>
+</div>
+<!-- Add New Goal -->
+<button class="w-full mt-4 h-16 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl flex items-center justify-center gap-2 text-slate-500 dark:text-secondary hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-bold">إضافة هدف جديد</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full bg-background-light dark:bg-surface-dark border-t border-slate-200 dark:border-slate-800 pb-safe pt-2 z-30">
+<div class="flex justify-around items-end px-2 pb-4">
+<a class="flex flex-col items-center gap-1 w-16 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-[28px]">home</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-primary transition-colors">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center gap-1 w-16" href="#">
+<span class="material-symbols-outlined text-primary text-[28px]">pie_chart</span>
+<span class="text-[10px] font-medium text-primary">الميزانية</span>
+</a>
+<!-- FAB (Floating Action Button) -->
+<div class="relative -top-6">
+<button class="bg-primary hover:bg-primary/90 text-white rounded-full w-14 h-14 flex items-center justify-center shadow-lg shadow-primary/40 transition-transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 w-16 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-[28px]">bar_chart</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-primary transition-colors">التحليلات</span>
+</a>
+<a class="flex flex-col items-center gap-1 w-16 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-[28px]">person</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-primary transition-colors">حسابي</span>
+</a>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(claude mcp add:*)",
+      "Bash(claude mcp remove:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(npx @_davideast/stitch-mcp init:*)",
+      "Bash(gcloud config get-value:*)",
+      "Bash(gcloud.cmd version:*)",
+      "Bash(gcloud version:*)",
+      "Bash(where:*)",
+      "Bash(echo:*)",
+      "mcp__supabase__list_projects",
+      "mcp__supabase__list_organizations",
+      "mcp__stitch__list_projects",
+      "Bash(claude mcp:*)",
+      "mcp__stitch__get_screen",
+      "Bash(curl:*)",
+      "Bash(dir:*)"
+    ]
+  }
+}

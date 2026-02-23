@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowSpend Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366f1", // Indigo 500
+                        secondary: "#a855f7", // Purple 500
+                        "background-dark": "#0F0E1A",
+                        "surface-dark": "#1A1830",
+                        "surface-light": "#262445",
+                        "text-primary": "#f8fafc",
+                        "text-secondary": "#94a3b8",
+                        "accent-amber": "#f59e0b",
+                        "accent-green": "#10b981",
+                        "accent-red": "#ef4444",
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0F0E1A;
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(26, 24, 48, 0.6) 0%, rgba(26, 24, 48, 0.4) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glow-purple {
+            box-shadow: 0 0 40px -10px rgba(168, 85, 247, 0.15);
+        }
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-text-primary min-h-screen pb-24 overflow-x-hidden selection:bg-primary/30">
+<!-- Header Section -->
+<header class="pt-12 px-6 flex items-center justify-between">
+<div class="flex flex-col">
+<h1 class="text-2xl font-bold leading-tight">صباح الخير يا إبراهيم 👋</h1>
+<p class="text-sm text-text-secondary mt-1">دعنا نلقي نظرة على أموالك اليوم</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 rounded-full bg-surface-light flex items-center justify-center text-text-primary hover:bg-surface-light/80 transition-colors relative">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-accent-red rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-light overflow-hidden border-2 border-primary/20">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="User profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFEIbRB1KpaAk5m1PUbr5i680gOmN5K0nvIzrKOKvw_dkIQGbn-xloARgOG35icFBvN0o2cxYZiafOumy7JGV6BPUskx0RUo4JJG3KLLBUxfHB5zi1ZMHEIx_yh3C2Rafv6770X50ynEI0QXkMmZo1zr7n_0H9GASAmQ64W4J8XzGVs9S69RDGG6Igs9kh_ebdYecRPV86EKLUqqhc8hbQpRj2f-2LtW2jkRFKK6ymYvE7FDyve0IiaMKOfiFM75nZjr3LB7wb7OpG"/>
+</div>
+</div>
+</header>
+<!-- Hero Card: Net Worth -->
+<section class="px-5 mt-6">
+<div class="glass-card glow-purple rounded-2xl p-6 relative overflow-hidden">
+<!-- Decorative gradient blobs -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -left-10 w-32 h-32 bg-secondary/20 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-2">
+<p class="text-text-secondary text-sm font-medium">صافي الثروة</p>
+<button class="text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+<div class="flex items-baseline gap-2 mb-6">
+<h2 class="text-4xl font-bold tracking-tight">•••••</h2>
+<span class="text-lg text-text-secondary font-medium">EGP</span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface-light/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-white/5">
+<span class="text-xs text-text-secondary">أصول</span>
+<span class="text-sm font-bold text-accent-green">•••••</span>
+</div>
+<div class="bg-surface-light/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-white/5">
+<span class="text-xs text-text-secondary">ديون</span>
+<span class="text-sm font-bold text-accent-red">•••••</span>
+</div>
+<div class="bg-surface-light/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-white/5">
+<span class="text-xs text-text-secondary">كاش</span>
+<span class="text-sm font-bold text-white">•••••</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="mt-8 px-2">
+<div class="grid grid-cols-4 gap-2">
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/25 group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</div>
+<span class="text-xs font-medium text-text-secondary group-hover:text-white transition-colors">إضافة</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-surface-light flex items-center justify-center text-primary group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px]">document_scanner</span>
+</div>
+<span class="text-xs font-medium text-text-secondary group-hover:text-white transition-colors">مسح فاتورة</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-surface-light flex items-center justify-center text-primary group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px]">mic</span>
+</div>
+<span class="text-xs font-medium text-text-secondary group-hover:text-white transition-colors">صوت</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-surface-light flex items-center justify-center text-primary group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+</div>
+<span class="text-xs font-medium text-text-secondary group-hover:text-white transition-colors">مشتريات</span>
+</button>
+</div>
+</section>
+<!-- Alert Banner -->
+<section class="px-5 mt-8">
+<div class="bg-accent-amber/10 border border-accent-amber/20 rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-accent-amber/20 flex items-center justify-center text-accent-amber shrink-0">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div>
+<p class="text-sm font-bold text-accent-amber">تذكير قسط Valu</p>
+<p class="text-xs text-accent-amber/80">مستحق خلال يومين - 2,450 EGP</p>
+</div>
+</div>
+<button class="text-xs bg-accent-amber text-black px-3 py-1.5 rounded-lg font-bold">دفع الآن</button>
+</div>
+</section>
+<!-- Monthly Summary -->
+<section class="mt-8 px-5">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-bold text-white">ملخص الشهر</h3>
+<button class="text-xs text-primary font-medium">عرض الكل</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Expenses Card -->
+<div class="bg-surface-light rounded-2xl p-4 border border-white/5">
+<div class="flex items-start justify-between mb-3">
+<div class="w-8 h-8 rounded-full bg-accent-red/20 flex items-center justify-center text-accent-red">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</div>
+<span class="text-xs text-text-secondary">المصروفات</span>
+</div>
+<p class="text-lg font-bold text-white mb-1">12,450</p>
+<div class="w-full bg-background-dark h-1.5 rounded-full overflow-hidden mb-1">
+<div class="bg-accent-red h-full rounded-full w-[75%]"></div>
+</div>
+<p class="text-[10px] text-text-secondary text-left">75% من الميزانية</p>
+</div>
+<!-- Income Card -->
+<div class="bg-surface-light rounded-2xl p-4 border border-white/5">
+<div class="flex items-start justify-between mb-3">
+<div class="w-8 h-8 rounded-full bg-accent-green/20 flex items-center justify-center text-accent-green">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</div>
+<span class="text-xs text-text-secondary">الدخل</span>
+</div>
+<p class="text-lg font-bold text-white mb-1">45,000</p>
+<div class="w-full bg-background-dark h-1.5 rounded-full overflow-hidden mb-1">
+<div class="bg-accent-green h-full rounded-full w-[100%]"></div>
+</div>
+<p class="text-[10px] text-text-secondary text-left">+12% عن الشهر الماضي</p>
+</div>
+</div>
+</section>
+<!-- Upcoming Obligations (Horizontal Scroll) -->
+<section class="mt-8 pl-0">
+<div class="flex justify-between items-center px-5 mb-4">
+<h3 class="text-lg font-bold text-white">الالتزامات القادمة</h3>
+</div>
+<div class="flex overflow-x-auto gap-4 px-5 pb-4 no-scrollbar">
+<!-- Item 1: Netflix -->
+<div class="min-w-[140px] bg-surface-light rounded-2xl p-4 border border-white/5 flex flex-col items-center gap-3 shrink-0">
+<div class="w-12 h-12 rounded-full bg-black flex items-center justify-center overflow-hidden border border-white/10">
+<img alt="Netflix Logo" class="w-full h-full object-cover opacity-80" data-alt="Netflix red N logo on black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxCpGH3rqeuAfVdZFJIHPySv8qYq6-QOcGnIQ7-lz6x1a7HQeqcW5kFiad2Cd0IrG0B6ifY-8DwT7fJOJ3FL4aia-KNUJ48eu6dcMN63z0oBRX-3wqCYKEN_FNgIZBncswg_s9h5mxm6bI58LJWeHvy0aYQoDqSztV8o4doZAwpO3sYM0yWP-EXQYyWqw6MoXGnAviRvCA45UYGWc6xyQY_rwdPEi4TZFRw8B8Nu22oFlUsX_wWAJ-FEztitHIFvkfqKR8R9ZNSM0z"/>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-white">Netflix</p>
+<p class="text-xs text-text-secondary mt-0.5">250 EGP</p>
+<p class="text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded-full mt-2 inline-block">بعد 3 أيام</p>
+</div>
+</div>
+<!-- Item 2: Spotify -->
+<div class="min-w-[140px] bg-surface-light rounded-2xl p-4 border border-white/5 flex flex-col items-center gap-3 shrink-0">
+<div class="w-12 h-12 rounded-full bg-black flex items-center justify-center overflow-hidden border border-white/10">
+<img alt="Spotify Logo" class="w-full h-full object-cover opacity-80" data-alt="Spotify green logo on black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-HRMJHStNovZ--QEIQeqE1h3FraDZdxDOMrFZLaJ0Zf2Kxnn7k5ucz9GmxibIMNqWABbndAx9dEswtYr0OiM559veaHcn9MJo67II42r_KEw-yBFFDT2AQ4yoO2-VlqzKzYIZr1dhvCu_xooQYwe31WaCUKYt2G6U0ClJbfA2xJUDHh_xHYS01dmpollXe6en8nXDCtSLLpaNQJ71mxJflIruMI7iPmDEotcHTA-sCLKnNYrWZk3-Il4LXwdoE8kkpxsppoy-59IL"/>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-white">Spotify</p>
+<p class="text-xs text-text-secondary mt-0.5">120 EGP</p>
+<p class="text-[10px] text-text-secondary bg-surface-dark px-2 py-0.5 rounded-full mt-2 inline-block">15 نوفمبر</p>
+</div>
+</div>
+<!-- Item 3: Gym -->
+<div class="min-w-[140px] bg-surface-light rounded-2xl p-4 border border-white/5 flex flex-col items-center gap-3 shrink-0">
+<div class="w-12 h-12 rounded-full bg-surface-dark flex items-center justify-center overflow-hidden border border-white/10">
+<span class="material-symbols-outlined text-white">fitness_center</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-white">Gold's Gym</p>
+<p class="text-xs text-text-secondary mt-0.5">1,200 EGP</p>
+<p class="text-[10px] text-text-secondary bg-surface-dark px-2 py-0.5 rounded-full mt-2 inline-block">20 نوفمبر</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Transactions -->
+<section class="mt-4 px-5 mb-8">
+<h3 class="text-lg font-bold text-white mb-4">آخر المعاملات</h3>
+<div class="flex flex-col gap-4">
+<!-- Transaction Item -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-light flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-[24px]">shopping_cart</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">سوبر ماركت كارفور</p>
+<p class="text-xs text-text-secondary">اليوم، 10:30 ص • بقالة</p>
+</div>
+</div>
+<p class="text-sm font-bold text-white">- 850 EGP</p>
+</div>
+<!-- Transaction Item -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-light flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-[24px]">local_cafe</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">Starbucks</p>
+<p class="text-xs text-text-secondary">أمس، 04:15 م • ترفيه</p>
+</div>
+</div>
+<p class="text-sm font-bold text-white">- 140 EGP</p>
+</div>
+<!-- Transaction Item -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-light flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-[24px]">payments</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">تحويل بنكي وارد</p>
+<p class="text-xs text-text-secondary">01 نوفمبر • راتب</p>
+</div>
+</div>
+<p class="text-sm font-bold text-accent-green">+ 45,000 EGP</p>
+</div>
+</div>
+</section>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-surface-dark border-t border-white/5 px-6 pb-6 pt-3 z-50 rounded-t-2xl shadow-2xl shadow-black">
+<div class="flex justify-between items-center">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[24px] text-primary group-hover:text-primary transition-colors">home</span>
+<span class="text-[10px] font-medium text-primary">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[24px] text-text-secondary group-hover:text-white transition-colors">account_balance_wallet</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-white transition-colors">المحفظة</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[24px] text-text-secondary group-hover:text-white transition-colors">pie_chart</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-white transition-colors">الميزانية</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[24px] text-text-secondary group-hover:text-white transition-colors">bar_chart</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-white transition-colors">التقارير</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[24px] text-text-secondary group-hover:text-white transition-colors">settings</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-white transition-colors">الإعدادات</span>
+</a>
+</div>
+</nav>
+</body></html>

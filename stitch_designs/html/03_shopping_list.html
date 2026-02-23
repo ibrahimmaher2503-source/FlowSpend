@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowSpend Shopping List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4c42ff",
+                        "primary-dark": "#3a32cc",
+                        "background-light": "#f5f5f8",
+                        "background-dark": "#100f24",
+                        "surface-dark": "#181736",
+                        "accent-purple": "#7c3aed",
+                        "text-main": "#ffffff",
+                        "text-muted": "#908dce",
+                        "border-color": "#312e6b",
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #100f24;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #312e6b;
+            border-radius: 3px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-text-main overflow-x-hidden min-h-screen flex flex-col">
+<!-- Header Section -->
+<header class="sticky top-0 z-20 bg-background-dark/80 backdrop-blur-md border-b border-border-color pt-12 pb-2 px-4">
+<div class="flex items-center justify-between mb-4">
+<h1 class="text-2xl font-bold text-white">قائمة المشتريات</h1>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-primary/20 text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<!-- Tabs -->
+<div class="flex items-center gap-6">
+<button class="relative pb-3 text-white font-bold text-base transition-colors">
+                النشطة
+                <span class="absolute bottom-0 left-0 w-full h-1 bg-primary rounded-t-lg"></span>
+</button>
+<button class="relative pb-3 text-text-muted hover:text-white font-medium text-base transition-colors">
+                المكتملة
+            </button>
+</div>
+</header>
+<!-- Main Content List -->
+<main class="flex-1 pb-32 px-4 pt-4 space-y-3">
+<!-- Active Item 1 -->
+<div class="group flex items-center justify-between p-4 bg-surface-dark rounded-xl border border-transparent hover:border-border-color transition-all">
+<div class="flex items-center gap-4">
+<div class="relative flex items-center justify-center">
+<input class="peer appearance-none w-6 h-6 border-2 border-border-color rounded-lg bg-transparent checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 transition-all cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-white opacity-0 peer-checked:opacity-100 pointer-events-none text-sm">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-white font-semibold text-lg leading-tight">حليب وبيض</span>
+<span class="text-text-muted text-sm mt-1">تقديري: ٥٠ ر.س</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    بقالة
+                </span>
+<button class="text-text-muted hover:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Active Item 2 (Simulating Checked State Trigger) -->
+<div class="group flex items-center justify-between p-4 bg-surface-dark rounded-xl border border-primary/50 shadow-[0_0_15px_-3px_rgba(76,66,255,0.3)] transition-all">
+<div class="flex items-center gap-4">
+<div class="relative flex items-center justify-center">
+<input checked="" class="peer appearance-none w-6 h-6 border-2 border-border-color rounded-lg bg-transparent checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 transition-all cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-white opacity-0 peer-checked:opacity-100 pointer-events-none text-sm">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-white font-semibold text-lg leading-tight">خضروات الأسبوع</span>
+<span class="text-text-muted text-sm mt-1">تقديري: ١٢٠ ر.س</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    بقالة
+                </span>
+<button class="text-text-muted hover:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Active Item 3 -->
+<div class="group flex items-center justify-between p-4 bg-surface-dark rounded-xl border border-transparent hover:border-border-color transition-all">
+<div class="flex items-center gap-4">
+<div class="relative flex items-center justify-center">
+<input class="peer appearance-none w-6 h-6 border-2 border-border-color rounded-lg bg-transparent checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 transition-all cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-white opacity-0 peer-checked:opacity-100 pointer-events-none text-sm">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-white font-semibold text-lg leading-tight">اشتراك النادي</span>
+<span class="text-text-muted text-sm mt-1">تقديري: ٣٥٠ ر.س</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                    صحة
+                </span>
+<button class="text-text-muted hover:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Section Title: Completed (Just for visual context as per requested design usually mixes them or separates them, here we show a bit of completed for context if user scrolls) -->
+<div class="pt-6 pb-2">
+<h3 class="text-text-muted text-sm font-bold uppercase tracking-wider">مؤخراً</h3>
+</div>
+<!-- Completed Item -->
+<div class="group flex items-center justify-between p-4 bg-background-dark rounded-xl border border-border-color opacity-60 hover:opacity-100 transition-all">
+<div class="flex items-center gap-4">
+<div class="relative flex items-center justify-center">
+<input checked="" class="peer appearance-none w-6 h-6 border-2 border-border-color rounded-lg bg-surface-dark checked:bg-surface-dark checked:border-border-color focus:ring-0 focus:ring-offset-0 transition-all" disabled="" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-text-muted opacity-0 peer-checked:opacity-100 pointer-events-none text-sm">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-muted font-medium text-lg leading-tight line-through">قهوة مختصة</span>
+<span class="text-text-muted text-sm mt-1">تم الشراء: ٦٥ ر.س</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                    ترفيه
+                </span>
+</div>
+</div>
+</main>
+<!-- Mini Bottom Sheet (Contextual Action) -->
+<div class="fixed bottom-[88px] left-0 right-0 px-4 z-30 animate-[slideUp_0.3s_ease-out]">
+<div class="bg-[#1e1c44] border border-border-color rounded-2xl p-5 shadow-2xl shadow-black/50 backdrop-blur-xl">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-white font-bold text-lg">بكام اشتريتها؟</h3>
+<p class="text-text-muted text-sm">أدخل المبلغ الفعلي لـ "خضروات الأسبوع"</p>
+</div>
+<button class="text-text-muted hover:text-white p-1">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex gap-3 mb-4">
+<div class="flex-1 relative">
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted">ر.س</span>
+<input class="w-full bg-background-dark border border-border-color text-white rounded-xl py-3 px-4 pr-12 text-lg font-semibold focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary placeholder-text-muted/50" type="number" value="120"/>
+</div>
+<button class="bg-surface-dark border border-border-color text-white rounded-xl px-4 flex items-center gap-2 hover:bg-border-color transition-colors">
+<span class="material-symbols-outlined text-accent-purple">account_balance_wallet</span>
+<span class="text-sm font-medium">الراتب</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<button class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3.5 rounded-xl shadow-lg shadow-primary/25 transition-all active:scale-[0.98]">
+                أضف وعلم كمكتمل
+            </button>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-40 bg-surface-dark border-t border-border-color pb-safe pt-2">
+<div class="flex justify-around items-end px-2 pb-3">
+<a class="flex flex-col items-center gap-1 min-w-[64px] group" href="#">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors text-[28px]">home</span>
+<span class="text-[10px] font-medium text-text-muted group-hover:text-primary transition-colors">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center gap-1 min-w-[64px] group" href="#">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors text-[28px]">pie_chart</span>
+<span class="text-[10px] font-medium text-text-muted group-hover:text-primary transition-colors">الميزانية</span>
+</a>
+<!-- FAB Replacement for Center Item -->
+<div class="relative -top-6">
+<a class="flex items-center justify-center w-14 h-14 rounded-full bg-primary text-white shadow-lg shadow-primary/40 border-4 border-surface-dark" href="#">
+<span class="material-symbols-outlined text-[28px] fill">receipt_long</span>
+</a>
+</div>
+<a class="flex flex-col items-center gap-1 min-w-[64px] group" href="#">
+<span class="material-symbols-outlined text-primary transition-colors text-[28px] fill">list_alt</span>
+<span class="text-[10px] font-medium text-primary transition-colors">القائمة</span>
+</a>
+<a class="flex flex-col items-center gap-1 min-w-[64px] group" href="#">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors text-[28px]">person</span>
+<span class="text-[10px] font-medium text-text-muted group-hover:text-primary transition-colors">حسابي</span>
+</a>
+</div>
+</nav>
+<!-- Overlay Gradient for Content Fade -->
+<div class="fixed bottom-[80px] left-0 right-0 h-12 bg-gradient-to-t from-background-dark to-transparent pointer-events-none z-10"></div>
+</body></html>

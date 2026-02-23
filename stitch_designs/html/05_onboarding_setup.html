@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowSpend Onboarding Setup</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4c42ff",
+                        "background-light": "#f5f5f8",
+                        "background-dark": "#100f23",
+                        "surface-dark": "#1c1b33", 
+                    },
+                    fontFamily: {
+                        "display": ["Cairo", "sans-serif"],
+                        "sans": ["Cairo", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for the day picker */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-primary selection:text-white overflow-hidden">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-md mx-auto shadow-2xl">
+<!-- Top Navigation / Progress -->
+<div class="flex w-full flex-col items-center justify-center pt-8 pb-4 px-6 z-10">
+<div aria-label="Progress Indicator" class="flex items-center gap-2 mb-8">
+<div class="h-1.5 w-8 rounded-full bg-slate-700 dark:bg-slate-700/50"></div>
+<div class="h-1.5 w-8 rounded-full bg-slate-700 dark:bg-slate-700/50"></div>
+<div class="h-1.5 w-8 rounded-full bg-primary shadow-[0_0_10px_rgba(76,66,255,0.5)]"></div>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col px-6 overflow-y-auto no-scrollbar pb-24">
+<!-- Salary Section -->
+<div class="animate-fade-in-up">
+<h1 class="text-3xl md:text-4xl font-bold leading-tight text-slate-900 dark:text-white mb-2">
+                    إيه مرتبك الشهري؟
+                </h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-6">
+                    عشان نساعدك تظبط ميزانيتك صح.
+                </p>
+<div class="group relative flex items-center w-full bg-white dark:bg-surface-dark rounded-2xl border border-slate-200 dark:border-slate-700/50 focus-within:border-primary dark:focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-300 overflow-hidden mb-10 shadow-sm">
+<input class="w-full bg-transparent border-none text-right text-3xl font-bold text-slate-900 dark:text-white placeholder:text-slate-300 dark:placeholder:text-slate-600 focus:ring-0 px-6 py-6 h-20" inputmode="numeric" placeholder="0.00" type="number"/>
+<div class="flex items-center justify-center pl-6 text-slate-400 dark:text-slate-500 font-medium text-lg">
+                        EGP
+                    </div>
+</div>
+</div>
+<!-- Payday Section -->
+<div class="animate-fade-in-up" style="animation-delay: 100ms;">
+<h2 class="text-2xl font-bold leading-tight text-slate-900 dark:text-white mb-4">
+                    بتاخد مرتبك إمتى؟
+                </h2>
+<!-- Horizontal Day Picker -->
+<div class="relative w-full -mx-6 px-6">
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-4 px-1 snap-x">
+<!-- Example Items -->
+<button class="snap-center shrink-0 flex flex-col items-center justify-center w-14 h-20 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700/50 text-slate-400 dark:text-slate-400 hover:border-primary/50 transition-all duration-200">
+<span class="text-sm font-medium">يوم</span>
+<span class="text-xl font-bold">25</span>
+</button>
+<button class="snap-center shrink-0 flex flex-col items-center justify-center w-14 h-20 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700/50 text-slate-400 dark:text-slate-400 hover:border-primary/50 transition-all duration-200">
+<span class="text-sm font-medium">يوم</span>
+<span class="text-xl font-bold">26</span>
+</button>
+<button class="snap-center shrink-0 flex flex-col items-center justify-center w-14 h-20 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700/50 text-slate-400 dark:text-slate-400 hover:border-primary/50 transition-all duration-200">
+<span class="text-sm font-medium">يوم</span>
+<span class="text-xl font-bold">27</span>
+</button>
+<!-- Selected Item -->
+<button class="snap-center shrink-0 flex flex-col items-center justify-center w-16 h-24 rounded-2xl bg-primary text-white shadow-lg shadow-primary/40 scale-105 transition-all duration-200 z-10">
+<span class="text-sm font-medium opacity-80">يوم</span>
+<span class="text-2xl font-bold">28</span>
+<span class="material-symbols-outlined text-[16px] mt-1">check_circle</span>
+</button>
+<button class="snap-center shrink-0 flex flex-col items-center justify-center w-14 h-20 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700/50 text-slate-400 dark:text-slate-400 hover:border-primary/50 transition-all duration-200">
+<span class="text-sm font-medium">يوم</span>
+<span class="text-xl font-bold">29</span>
+</button>
+<button class="snap-center shrink-0 flex flex-col items-center justify-center w-14 h-20 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700/50 text-slate-400 dark:text-slate-400 hover:border-primary/50 transition-all duration-200">
+<span class="text-sm font-medium">يوم</span>
+<span class="text-xl font-bold">30</span>
+</button>
+<button class="snap-center shrink-0 flex flex-col items-center justify-center w-14 h-20 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700/50 text-slate-400 dark:text-slate-400 hover:border-primary/50 transition-all duration-200">
+<span class="text-sm font-medium">يوم</span>
+<span class="text-xl font-bold">1</span>
+</button>
+<button class="snap-center shrink-0 flex flex-col items-center justify-center w-14 h-20 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700/50 text-slate-400 dark:text-slate-400 hover:border-primary/50 transition-all duration-200">
+<span class="text-sm font-medium">يوم</span>
+<span class="text-xl font-bold">2</span>
+</button>
+</div>
+<!-- Fade effect for scroll -->
+<div class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-background-light dark:from-background-dark to-transparent z-10"></div>
+<div class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-background-light dark:from-background-dark to-transparent z-10"></div>
+</div>
+</div>
+<!-- Additional Info / Tip -->
+<div class="mt-8 p-4 rounded-xl bg-primary/10 border border-primary/20 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary shrink-0">info</span>
+<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    هنفكرك بميعاد مرتبك كل شهر ونجهزلك تقرير المصاريف تلقائيًا.
+                </p>
+</div>
+</div>
+<!-- Bottom Action -->
+<div class="absolute bottom-0 w-full p-6 bg-gradient-to-t from-background-light dark:from-background-dark via-background-light dark:via-background-dark to-transparent z-20">
+<button class="group relative w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6C63FF] to-[#4F46E5] py-4 px-6 text-white font-bold text-lg shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0">
+<span>ابدأ الرحلة</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-hover:-translate-x-1 rtl:rotate-180">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

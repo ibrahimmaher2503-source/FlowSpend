@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "stitch": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@_davideast/stitch-mcp", "proxy"],
+      "env": {
+        "STITCH_API_KEY": "AQ.Ab8RN6IkY9Y5FRLms1vzF9Aqk0C5fQRBYtAdrN-OsvdEF2R8sA"
+      }
+    }
+  }
+}
