@@ -1,4 +1,8 @@
 import 'package:hive_flutter/hive_flutter.dart';
+import '../../data/hive/hive_transaction.dart';
+import '../../data/hive/hive_wallet.dart';
+import '../../data/hive/hive_category.dart';
+import '../../data/hive/hive_sync_queue_item.dart';
 
 class HiveConfig {
   // Box Names
@@ -11,11 +15,11 @@ class HiveConfig {
   static Future<void> init() async {
     await Hive.initFlutter();
 
-    // Register Adapters here
-    // Example: Hive.registerAdapter(HiveTransactionAdapter());
-    // Example: Hive.registerAdapter(HiveWalletAdapter());
-    // Example: Hive.registerAdapter(HiveCategoryAdapter());
-    // Example: Hive.registerAdapter(HiveSyncQueueItemAdapter());
+    // Register Adapters
+    Hive.registerAdapter(HiveTransactionAdapter());
+    Hive.registerAdapter(HiveWalletAdapter());
+    Hive.registerAdapter(HiveCategoryAdapter());
+    Hive.registerAdapter(HiveSyncQueueItemAdapter());
 
     // Open settings box right away, others can be opened when needed
     await Hive.openBox(settingsBox);

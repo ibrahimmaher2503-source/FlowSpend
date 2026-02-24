@@ -5,12 +5,12 @@ class AppShadows {
   // Card Shadow
   static final List<BoxShadow> card = [
     BoxShadow(
-      color: Colors.black.withOpacity(0.15),
+      color: Colors.black.withValues(alpha: 0.15),
       blurRadius: 10,
       offset: const Offset(0, 4),
     ),
     BoxShadow(
-      color: Colors.black.withOpacity(0.05),
+      color: Colors.black.withValues(alpha: 0.05),
       blurRadius: 4,
       offset: const Offset(0, 2),
     ),
@@ -19,7 +19,7 @@ class AppShadows {
   // Glow Shadow (purple)
   static final List<BoxShadow> purpleGlow = [
     BoxShadow(
-      color: AppColors.primary.withOpacity(0.3),
+      color: AppColors.surfaceElevated.withValues(alpha: 0.05),
       blurRadius: 15,
       spreadRadius: 2,
       offset: const Offset(0, 4),

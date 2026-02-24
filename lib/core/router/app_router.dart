@@ -51,11 +51,11 @@ class AppRouter {
             bottomNavigationBar: BottomNavigationBar(
               items: const [
                 BottomNavigationBarItem(
-                    icon: Icon(Icons.home), label: 'الرئيسية'),
+                    icon: Icon(Icons.home), label: 'الرئيسية',),
                 BottomNavigationBarItem(
-                    icon: Icon(Icons.list), label: 'المعاملات'),
+                    icon: Icon(Icons.list), label: 'المعاملات',),
                 BottomNavigationBarItem(
-                    icon: Icon(Icons.analytics), label: 'التحليلات'),
+                    icon: Icon(Icons.analytics), label: 'التحليلات',),
               ],
               onTap: (index) {
                 switch (index) {
@@ -77,27 +77,27 @@ class AppRouter {
           GoRoute(
             path: AppRoutes.home,
             pageBuilder: (context, state) => fadeSlideTransition(context, state,
-                const PlaceholderScreen(title: 'Home / Dashboard')),
+                const PlaceholderScreen(title: 'Home / Dashboard'),),
           ),
           GoRoute(
             path: AppRoutes.transactions,
             pageBuilder: (context, state) => fadeSlideTransition(
-                context, state, const PlaceholderScreen(title: 'Transactions')),
+                context, state, const PlaceholderScreen(title: 'Transactions'),),
           ),
           GoRoute(
             path: AppRoutes.analytics,
             pageBuilder: (context, state) => fadeSlideTransition(
-                context, state, const PlaceholderScreen(title: 'Analytics')),
+                context, state, const PlaceholderScreen(title: 'Analytics'),),
           ),
           GoRoute(
             path: AppRoutes.budgets,
             pageBuilder: (context, state) => fadeSlideTransition(
-                context, state, const PlaceholderScreen(title: 'Budgets')),
+                context, state, const PlaceholderScreen(title: 'Budgets'),),
           ),
           GoRoute(
             path: AppRoutes.settings,
             pageBuilder: (context, state) => fadeSlideTransition(
-                context, state, const PlaceholderScreen(title: 'Settings')),
+                context, state, const PlaceholderScreen(title: 'Settings'),),
           ),
         ],
       ),
@@ -107,14 +107,14 @@ class AppRouter {
         path: AppRoutes.addTransaction,
         parentNavigatorKey: rootNavigatorKey, // Full screen, outside bottom nav
         pageBuilder: (context, state) => slideUpTransition(
-            context, state, const PlaceholderScreen(title: 'Add Transaction')),
+            context, state, const PlaceholderScreen(title: 'Add Transaction'),),
       ),
     ],
   );
 
   // Custom Transitions
   static CustomTransitionPage fadeSlideTransition(
-      BuildContext context, GoRouterState state, Widget child) {
+      BuildContext context, GoRouterState state, Widget child,) {
     return CustomTransitionPage(
       key: state.pageKey,
       child: child,
@@ -128,7 +128,7 @@ class AppRouter {
             ).animate(CurvedAnimation(
               parent: animation,
               curve: Curves.easeOutCubic,
-            )),
+            ),),
             child: child,
           ),
         );
@@ -137,7 +137,7 @@ class AppRouter {
   }
 
   static CustomTransitionPage slideUpTransition(
-      BuildContext context, GoRouterState state, Widget child) {
+      BuildContext context, GoRouterState state, Widget child,) {
     return CustomTransitionPage(
       key: state.pageKey,
       child: child,
@@ -149,7 +149,7 @@ class AppRouter {
           ).animate(CurvedAnimation(
             parent: animation,
             curve: Curves.easeOutCubic,
-          )),
+          ),),
           child: child,
         );
       },

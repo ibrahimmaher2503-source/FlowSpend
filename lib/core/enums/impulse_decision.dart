@@ -4,14 +4,15 @@ import '../constants/app_colors.dart';
 enum ImpulseDecision {
   bought,
   resisted,
-  pending;
+  pending,
+  unknown;
 
   String toJson() => name;
 
   static ImpulseDecision fromJson(String json) {
     return values.firstWhere(
       (e) => e.name == json,
-      orElse: () => ImpulseDecision.pending,
+      orElse: () => ImpulseDecision.unknown,
     );
   }
 
@@ -23,6 +24,8 @@ enum ImpulseDecision {
         return 'قاومت';
       case ImpulseDecision.pending:
         return 'لسه بفكر';
+      case ImpulseDecision.unknown:
+        return 'غير معروف';
     }
   }
 
@@ -34,6 +37,8 @@ enum ImpulseDecision {
         return AppColors.success;
       case ImpulseDecision.pending:
         return AppColors.accent;
+      case ImpulseDecision.unknown:
+        return AppColors.textMuted;
     }
   }
 }

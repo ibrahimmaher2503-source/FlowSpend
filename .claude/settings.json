@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/automatic-code-review/review-plugin.js log"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/automatic-code-review/review-plugin.js review"
+          }
+        ]
+      }
+    ]
+  },
+  "automaticCodeReview": {
+    "enabled": true,
+    "fileExtensions": [],
+    "rulesFile": ".claude/automatic-code-review/rules.md"
+  }
+}

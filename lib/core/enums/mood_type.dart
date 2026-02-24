@@ -5,14 +5,15 @@ enum MoodType {
   happy,
   normal,
   stressed,
-  tired;
+  tired,
+  unknown;
 
   String toJson() => name;
 
   static MoodType fromJson(String json) {
     return values.firstWhere(
       (e) => e.name == json,
-      orElse: () => MoodType.normal,
+      orElse: () => MoodType.unknown,
     );
   }
 
@@ -26,6 +27,8 @@ enum MoodType {
         return 'مضغوط';
       case MoodType.tired:
         return 'تعبان';
+      case MoodType.unknown:
+        return 'غير معروف';
     }
   }
 
@@ -39,6 +42,8 @@ enum MoodType {
         return AppColors.accent;
       case MoodType.tired:
         return AppColors.textSecondary;
+      case MoodType.unknown:
+        return AppColors.textMuted;
     }
   }
 }

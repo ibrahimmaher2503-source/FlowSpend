@@ -845,3 +845,17 @@ supabase.rpc('calculate_finance_score', params: {'p_user_id': userId});
 ---
 
 *Last updated: 2025 | FlowSpend v1.0*
+
+## Active Technologies
+- Dart 3.5+, Flutter SDK ^3.5.0 + freezed ^2.5.2, json_serializable ^6.8.0, freezed_annotation ^2.4.4, json_annotation ^4.9.0, build_runner (001-freezed-data-models)
+- Supabase PostgreSQL (remote, schema not yet created) + Hive (local) (001-freezed-data-models)
+- Dart 3.5+, Flutter SDK ^3.5.0 + hive ^2.2.3, hive_flutter ^1.1.0, hive_generator ^2.0.1, build_runner (002-hive-local-models)
+- Hive (local binary storage on device) (002-hive-local-models)
+- Dart 3.5+, Flutter SDK ^3.5.0 + supabase_flutter ^2.12.0, flutter_riverpod ^3.2.1 (003-supabase-client)
+- N/A — this is a client accessor, not a storage layer (003-supabase-client)
+- Supabase PostgreSQL (remote); no local storage in this feature (004-remote-datasources)
+- Dart 3.5+, Flutter SDK ^3.5.0 + `hive_flutter ^1.x` (local storage), `hive ^2.x` (core) (005-local-datasources)
+- Hive boxes — `transactions` (HiveTransaction), `wallets` (HiveWallet), `syncQueue` (HiveSyncQueueItem) (005-local-datasources)
+
+## Recent Changes
+- 001-freezed-data-models: Added Dart 3.5+, Flutter SDK ^3.5.0 + freezed ^2.5.2, json_serializable ^6.8.0, freezed_annotation ^2.4.4, json_annotation ^4.9.0, build_runner

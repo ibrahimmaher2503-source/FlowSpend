@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:json_annotation/json_annotation.dart';
 import '../constants/app_colors.dart';
 
 enum WalletType {
   cash,
   bank,
-  mobile_wallet;
+  @JsonValue('mobile_wallet')
+  mobileWallet,
+  unknown;
 
   String toJson() => name;
 
   static WalletType fromJson(String json) {
     return values.firstWhere(
       (e) => e.name == json,
-      orElse: () => WalletType.cash,
+      orElse: () => WalletType.unknown,
     );
   }
 
@@ -21,8 +24,10 @@ enum WalletType {
         return 'كاش';
       case WalletType.bank:
         return 'بنك';
-      case WalletType.mobile_wallet:
+      case WalletType.mobileWallet:
         return 'محفظة إلكترونية';
+      case WalletType.unknown:
+        return 'غير معروف';
     }
   }
 
@@ -32,8 +37,10 @@ enum WalletType {
         return AppColors.success;
       case WalletType.bank:
         return AppColors.primary;
-      case WalletType.mobile_wallet:
+      case WalletType.mobileWallet:
         return AppColors.secondary;
+      case WalletType.unknown:
+        return AppColors.textMuted;
     }
   }
 }

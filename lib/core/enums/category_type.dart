@@ -3,14 +3,15 @@ import '../constants/app_colors.dart';
 
 enum CategoryType {
   expense,
-  income;
+  income,
+  unknown;
 
   String toJson() => name;
 
   static CategoryType fromJson(String json) {
     return values.firstWhere(
       (e) => e.name == json,
-      orElse: () => CategoryType.expense,
+      orElse: () => CategoryType.unknown,
     );
   }
 
@@ -20,6 +21,8 @@ enum CategoryType {
         return 'مصروف';
       case CategoryType.income:
         return 'دخل';
+      case CategoryType.unknown:
+        return 'غير معروف';
     }
   }
 
@@ -29,6 +32,8 @@ enum CategoryType {
         return AppColors.danger;
       case CategoryType.income:
         return AppColors.success;
+      case CategoryType.unknown:
+        return AppColors.textMuted;
     }
   }
 }

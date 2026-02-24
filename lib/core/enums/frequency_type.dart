@@ -5,14 +5,15 @@ enum FrequencyType {
   daily,
   weekly,
   monthly,
-  yearly;
+  yearly,
+  unknown;
 
   String toJson() => name;
 
   static FrequencyType fromJson(String json) {
     return values.firstWhere(
       (e) => e.name == json,
-      orElse: () => FrequencyType.monthly,
+      orElse: () => FrequencyType.unknown,
     );
   }
 
@@ -26,6 +27,8 @@ enum FrequencyType {
         return 'شهري';
       case FrequencyType.yearly:
         return 'سنوي';
+      case FrequencyType.unknown:
+        return 'غير معروف';
     }
   }
 
@@ -39,6 +42,8 @@ enum FrequencyType {
         return AppColors.primary;
       case FrequencyType.yearly:
         return AppColors.secondary;
+      case FrequencyType.unknown:
+        return AppColors.textMuted;
     }
   }
 }

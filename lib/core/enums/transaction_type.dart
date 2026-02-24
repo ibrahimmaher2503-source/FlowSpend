@@ -4,14 +4,15 @@ import '../constants/app_colors.dart';
 enum TransactionType {
   expense,
   income,
-  transfer;
+  transfer,
+  unknown;
 
   String toJson() => name;
 
   static TransactionType fromJson(String json) {
     return values.firstWhere(
       (e) => e.name == json,
-      orElse: () => TransactionType.expense,
+      orElse: () => TransactionType.unknown,
     );
   }
 
@@ -23,6 +24,8 @@ enum TransactionType {
         return 'دخل';
       case TransactionType.transfer:
         return 'تحويل';
+      case TransactionType.unknown:
+        return 'غير معروف';
     }
   }
 
@@ -34,6 +37,8 @@ enum TransactionType {
         return AppColors.success;
       case TransactionType.transfer:
         return AppColors.primary;
+      case TransactionType.unknown:
+        return AppColors.textMuted;
     }
   }
 }
