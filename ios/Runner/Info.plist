@@ -57,5 +57,10 @@
 			</array>
 		</dict>
 	</array>
+	<!-- Camera permissions for Receipt Judge feature -->
+	<key>NSCameraUsageDescription</key>
+	<string>FlowSpend needs camera access to scan receipts for expense tracking</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>FlowSpend needs photo library access to analyze receipt images</string>
 </dict>
 </plist>
