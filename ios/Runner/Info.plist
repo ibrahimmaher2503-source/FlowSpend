@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>My Flutter App</string>
+	<string>FlowSpend</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>my_flutter_app</string>
+	<string>FlowSpend</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -59,13 +59,11 @@
 	</array>
 	<!-- Camera permissions for Receipt Judge feature -->
 	<key>NSCameraUsageDescription</key>
-	<string>FlowSpend needs camera access to scan receipts for expense tracking</string>
+	<string>فلوسبند تحتاج الكاميرا لمسح الفواتير وتتبع المصروفات</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>FlowSpend needs photo library access to select and analyze receipt images for expense tracking</string>
-	<!-- Location permissions for transaction geo-tagging -->
+	<string>فلوسبند تحتاج الوصول للصور لتحليل فواتير المصروفات</string>
+	<!-- Location permissions for transaction geo-tagging (foreground only) -->
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>FlowSpend needs location access to automatically tag transaction locations</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>FlowSpend needs location access to automatically tag transaction locations</string>
+	<string>فلوسبند تحتاج الموقع لتسجيل مكان المعاملات تلقائياً</string>
 </dict>
 </plist>

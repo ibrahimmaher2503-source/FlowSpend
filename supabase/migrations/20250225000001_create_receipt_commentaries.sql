@@ -32,6 +32,10 @@ CREATE POLICY "Users can update own receipts"
   ON receipt_commentaries FOR UPDATE
   USING (auth.uid() = user_id);
 
+CREATE POLICY "Users can delete own receipts"
+  ON receipt_commentaries FOR DELETE
+  USING (auth.uid() = user_id);
+
 -- Indexes
 CREATE INDEX idx_receipt_commentaries_user_id ON receipt_commentaries(user_id);
 CREATE INDEX idx_receipt_commentaries_generated_at ON receipt_commentaries(generated_at DESC);

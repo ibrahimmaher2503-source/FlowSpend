@@ -10,12 +10,11 @@
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
 
-    <!-- Location permissions for transaction geo-tagging -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Location permissions for transaction geo-tagging (coarse location sufficient) -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
-        android:label="my_flutter_app"
+        android:label="FlowSpend"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

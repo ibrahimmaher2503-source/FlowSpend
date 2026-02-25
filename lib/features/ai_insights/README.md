@@ -2,12 +2,12 @@
 
 Complete implementation of AI-powered financial analysis for FlowSpend.
 
-## ✅ Implementation Status: 100% Complete (UI/UX)
+## ✅ Implementation Status: UI Complete - Backend Integration Required
 
 **Phase 5**: Receipt Judge, Monthly Insights (93/104 tasks) ✓
 **Phase 6**: Wiring & Native Features (100/104 tasks) ✓
 
-**Note**: All UI components and user flows are complete and functional. Backend integration with actual APIs (Gemini, Supabase) is pending - currently using mock data for demonstration.
+**Current Status**: All UI components and user flows are complete and functional. Feature is **Alpha/Beta ready** for UI testing. Backend integration with actual APIs (Gemini, Supabase) is pending - currently using mock data for demonstration. **Not production-ready** until API integration is complete.
 
 ---
 
@@ -162,6 +162,96 @@ All components follow FlowSpend design system:
 - Item detection with prices
 - Total amount extraction
 - Merchant name recognition
+
+---
+
+## 🔐 Security Considerations
+
+### API Key Storage
+**CRITICAL**: Gemini API keys must NEVER be stored in client code or committed to version control.
+
+**Implementation**:
+- Store API key in environment variables (`.env` file, gitignored)
+- **Production**: Use Supabase Edge Functions to proxy Gemini API calls
+- Edge functions have access to server-side secrets
+- Client calls edge function → edge function calls Gemini with secure key
+
+**File Structure**:
+```
+.env (gitignored)
+GEMINI_API_KEY=your_key_here
+
+supabase/functions/analyze-affordability/
+  index.ts  // Calls Gemini API server-side
+
+lib/services/ai_service.dart
+  // Calls edge function, not Gemini directly
+```
+
+### Rate Limiting
+**Protection**: Prevent API cost abuse and quota exhaustion
+
+**Limits**:
+- Can I Afford: 10 requests/hour per user
+- Receipt Judge: 5 receipts/day per user
+- Monthly Insights: 1 generation/day per user
+
+**Implementation**:
+- Track requests in `ai_usage_metrics` table
+- Check count before allowing new request
+- Show "Limit reached" error with reset time
+
+### Content Safety
+**Protection**: Prevent toxic or inappropriate AI responses
+
+**Gemini SafetySettings**:
+```dart
+SafetySetting(
+  category: HarmCategory.harassment,
+  threshold: HarmBlockThreshold.blockMediumAndAbove,
+),
+SafetySetting(
+  category: HarmCategory.hateSpeech,
+  threshold: HarmBlockThreshold.blockMediumAndAbove,
+),
+```
+
+**Validation**:
+- Filter profanity from AI commentary before display
+- Log flagged content for review
+- Fallback to generic messages if content blocked
+
+### PII Handling in Receipt OCR
+**Risk**: Receipts may contain credit card numbers, phone numbers, addresses
+
+**Sanitization**:
+```dart
+// Mask credit card numbers (keep last 4 digits)
+String sanitizeCreditCard(String text) {
+  return text.replaceAllMapped(
+    RegExp(r'\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?(\d{4})\b'),
+    (match) => '**** **** **** ${match.group(1)}',
+  );
+}
+
+// Mask Egyptian phone numbers
+String sanitizePhone(String text) {
+  return text.replaceAllMapped(
+    RegExp(r'\b(\+20|0)?1[0-2]\d{8}\b'),
+    (match) => '***********',
+  );
+}
+```
+
+**Storage**:
+- OCR data stored in Supabase with RLS
+- Receipt images stored in Supabase Storage with private bucket
+- Automatic deletion after 90 days (optional)
+
+### Authentication
+- All API endpoints require valid Supabase session
+- RLS policies enforce user_id matching
+- No cross-user data access possible
 
 ---
 

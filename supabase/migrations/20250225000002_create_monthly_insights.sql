@@ -13,7 +13,7 @@ CREATE TABLE monthly_insights (
   description TEXT NOT NULL CHECK (char_length(description) >= 20 AND char_length(description) <= 500),
   calculated_impact DECIMAL(10,2) NOT NULL CHECK (calculated_impact >= 0),
   icon TEXT NOT NULL,
-  accent_color TEXT NOT NULL CHECK (accent_color ~ '^#[0-9A-Fa-f]{6}$'),
+  accent_color TEXT NOT NULL CHECK (accent_color ~ '^#[0-9A-Fa-f]{6,8}$'),
   generated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -28,6 +28,10 @@ CREATE POLICY "Users can view own insights"
 CREATE POLICY "Users can insert own insights"
   ON monthly_insights FOR INSERT
   WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Users can delete own insights"
+  ON monthly_insights FOR DELETE
+  USING (auth.uid() = user_id);
 
 -- Indexes
 CREATE INDEX idx_monthly_insights_user_id ON monthly_insights(user_id);
