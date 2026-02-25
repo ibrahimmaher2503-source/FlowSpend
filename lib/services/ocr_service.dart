@@ -25,8 +25,11 @@ class OcrResult {
 }
 
 class OcrService {
-  final TextRecognizer _recognizer = TextRecognizer(
+  final TextRecognizer _latinRecognizer = TextRecognizer(
     script: TextRecognitionScript.latin,
+  );
+  final TextRecognizer _arabicRecognizer = TextRecognizer(
+    script: TextRecognitionScript.arabic,
   );
   final ImagePicker _picker = ImagePicker();
 
@@ -53,18 +56,37 @@ class OcrService {
   Future<OcrResult?> _processImage(File imageFile) async {
     try {
       final inputImage = InputImage.fromFile(imageFile);
-      final recognized = await _recognizer.processImage(inputImage);
-      final text = recognized.text;
+
+      // Dual-script recognition: process with both Latin and Arabic recognizers
+      final latinResult = await _latinRecognizer.processImage(inputImage);
+      final arabicResult = await _arabicRecognizer.processImage(inputImage);
+
+      // Merge results - Arabic takes precedence for amount labels
+      final mergedText = _mergeRecognitionResults(
+        latinResult.text,
+        arabicResult.text,
+      );
 
       return OcrResult(
-        rawText: text,
-        amount: _parseAmount(text),
-        date: _parseDate(text),
-        merchant: _parseMerchant(text),
+        rawText: mergedText,
+        amount: _parseAmount(mergedText),
+        date: _parseDate(mergedText),
+        merchant: _parseMerchant(mergedText),
       );
     } catch (e) {
       return null;
     }
+  }
+
+  String _mergeRecognitionResults(String latinText, String arabicText) {
+    // Simple merge strategy: combine both texts with newline
+    // Arabic text often contains amount labels (الإجمالي, المبلغ)
+    // Latin text often contains merchant names and English labels
+    if (arabicText.trim().isEmpty) return latinText;
+    if (latinText.trim().isEmpty) return arabicText;
+
+    // Combine both, Arabic first (for amount detection priority)
+    return '$arabicText\n$latinText';
   }
 
   double? _parseAmount(String text) {
@@ -131,8 +153,57 @@ class OcrService {
     return lines.firstOrNull;
   }
 
+  List<Map<String, dynamic>> _parseLineItems(String text) {
+    // Extract line items from receipt text
+    // Looks for patterns like: "Item Name 50.00" or "Product 3 x 15.00"
+    final items = <Map<String, dynamic>>[];
+    final lines = text.split('\n').map((l) => l.trim()).where((l) => l.isNotEmpty);
+
+    for (final line in lines) {
+      // Pattern: item name followed by price
+      // Example: "Milk 50" or "Bread 25.00" or "Chicken 3 x 45"
+      final itemPattern = RegExp(
+        r'^(.+?)\s+(\d+)\s*[xX×]\s*([\d,]+\.?\d*)|^(.+?)\s+([\d,]+\.?\d*)$',
+      );
+
+      final match = itemPattern.firstMatch(line);
+      if (match != null) {
+        String? name;
+        double? price;
+        int? quantity;
+
+        if (match.group(1) != null) {
+          // Quantity pattern matched (e.g., "3 x 45")
+          name = match.group(1)?.trim();
+          quantity = int.tryParse(match.group(2) ?? '');
+          price = double.tryParse(
+            match.group(3)?.replaceAll(',', '') ?? '',
+          );
+        } else {
+          // Simple pattern matched (e.g., "Item 50")
+          name = match.group(4)?.trim();
+          price = double.tryParse(
+            match.group(5)?.replaceAll(',', '') ?? '',
+          );
+          quantity = 1;
+        }
+
+        if (name != null && price != null && price > 0) {
+          items.add({
+            'name': name,
+            'price': price,
+            'quantity': quantity ?? 1,
+          });
+        }
+      }
+    }
+
+    return items;
+  }
+
   void dispose() {
-    _recognizer.close();
+    _latinRecognizer.close();
+    _arabicRecognizer.close();
   }
 }
 

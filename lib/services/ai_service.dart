@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -95,12 +97,51 @@ const _systemPrompt = '''
 7. ممكن تستخدم إيموجي بس بشكل معقول
 ''';
 
+// ─── Content Moderation ──────────────────────────────────────────────────────
+
+class ContentModerator {
+  // Arabic profanity filter - basic blacklist
+  // In production, this should be more comprehensive
+  static final _blacklist = <String>[
+    // Add context-specific offensive words
+    // This is a placeholder - coordinate with Arabic content reviewer
+  ];
+
+  static bool isAppropriate(String text) {
+    if (text.trim().isEmpty) return false;
+
+    final normalized = text
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^\u0600-\u06FF\sa-z0-9]'), '');
+
+    // Check against blacklist
+    return !_blacklist.any((word) => normalized.contains(word));
+  }
+
+  static String getSafeFallback() {
+    const templates = [
+      'مصاريفك ماشية كويس — استمر في تسجيل كل حاجة! 📊',
+      'شكلك بتتحكم في فلوسك — كده تمام 👍',
+      'مصاريفك عادية — خلي عينك على الميزانية',
+    ];
+    return templates[Random().nextInt(templates.length)];
+  }
+}
+
 // ─── AiService ────────────────────────────────────────────────────────────────
 
 class AiService {
   GenerativeModel? _model;
   bool _initialized = false;
   final _random = Random();
+
+  // Circuit Breaker
+  DateTime? _circuitBreakerUntil;
+  static const _circuitBreakerDuration = Duration(seconds: 60);
+
+  // Retry Configuration
+  static const _maxRetries = 3;
+  static const _baseDelayMs = 1000; // 1 second
 
   AiService();
 
@@ -124,6 +165,56 @@ class AiService {
   }
 
   bool get isAvailable => _initialized;
+
+  bool get _isCircuitOpen =>
+      _circuitBreakerUntil != null &&
+      DateTime.now().isBefore(_circuitBreakerUntil!);
+
+  void _enableCircuitBreaker() {
+    _circuitBreakerUntil = DateTime.now().add(_circuitBreakerDuration);
+  }
+
+  // ─── Retry Logic with Exponential Backoff ────────────────────────────
+
+  Future<T> _callWithRetry<T>({
+    required Future<T> Function() apiCall,
+    required T fallback,
+  }) async {
+    // Check circuit breaker first
+    if (_isCircuitOpen) {
+      return fallback;
+    }
+
+    int attempt = 0;
+    while (attempt < _maxRetries) {
+      try {
+        return await apiCall().timeout(
+          const Duration(seconds: 10),
+          onTimeout: () => throw TimeoutException('Gemini API timeout'),
+        );
+      } on SocketException {
+        // Network error - retry with exponential backoff
+        attempt++;
+        if (attempt >= _maxRetries) return fallback;
+        await Future.delayed(
+          Duration(milliseconds: _baseDelayMs * (1 << attempt)),
+        );
+      } on TimeoutException {
+        // Timeout - no retry, immediate fallback
+        return fallback;
+      } catch (e) {
+        // Other errors (rate limit, API error)
+        final errorStr = e.toString();
+        if (errorStr.contains('429') ||
+            errorStr.contains('ResourceExhausted') ||
+            errorStr.contains('RESOURCE_EXHAUSTED')) {
+          _enableCircuitBreaker();
+        }
+        return fallback;
+      }
+    }
+    return fallback;
+  }
 
   // ─── Monthly Insights ─────────────────────────────────────────────────
 
