@@ -17,6 +17,13 @@ const _publicRoutes = [
 /// Creates a GoRouter redirect function with Riverpod auth state.
 ///
 /// Must be called inside a Riverpod-aware context with access to [ref].
+///
+/// **Behavior**:
+/// - Redirects unauthenticated users to login
+/// - Redirects authenticated users needing onboarding to /onboarding
+/// - Redirects users in password recovery to /reset-password
+/// - Allows navigation during loading to prevent redirect loops
+/// - Prevents authenticated users from accessing public routes
 String? Function(BuildContext, GoRouterState) createAuthGuard(Ref ref) {
   return (BuildContext context, GoRouterState state) {
     final authState = ref.read(authProvider);

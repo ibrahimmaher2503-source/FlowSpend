@@ -214,6 +214,14 @@ SafetySetting(
   category: HarmCategory.hateSpeech,
   threshold: HarmBlockThreshold.blockMediumAndAbove,
 ),
+SafetySetting(
+  category: HarmCategory.sexuallyExplicit,
+  threshold: HarmBlockThreshold.blockMediumAndAbove,
+),
+SafetySetting(
+  category: HarmCategory.dangerousContent,
+  threshold: HarmBlockThreshold.blockMediumAndAbove,
+),
 ```
 
 **Validation**:

@@ -7,8 +7,8 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <!-- SMS permissions for automatic transaction parsing (Egyptian banks) -->
-    <uses-permission android:name="android.permission.READ_SMS" />
-    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" /> <!-- Required for SmsParserService -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" /> <!-- Required for real-time SMS detection -->
 
     <!-- Location permissions for transaction geo-tagging (coarse location sufficient) -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
