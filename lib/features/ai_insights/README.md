@@ -2,10 +2,12 @@
 
 Complete implementation of AI-powered financial analysis for FlowSpend.
 
-## ✅ Implementation Status: 100% Complete
+## ✅ Implementation Status: 100% Complete (UI/UX)
 
 **Phase 5**: Receipt Judge, Monthly Insights (93/104 tasks) ✓
 **Phase 6**: Wiring & Native Features (100/104 tasks) ✓
+
+**Note**: All UI components and user flows are complete and functional. Backend integration with actual APIs (Gemini, Supabase) is pending - currently using mock data for demonstration.
 
 ---
 
@@ -108,9 +110,9 @@ ai_usage_metrics          -- API usage tracking
 ```
 
 **Migrations**:
-- `supabase/migrations/20260225000001_create_receipt_commentaries.sql`
-- `supabase/migrations/20260225000002_create_monthly_insights.sql`
-- `supabase/migrations/20260225000003_create_ai_usage_metrics.sql`
+- `supabase/migrations/20250225000001_create_receipt_commentaries.sql`
+- `supabase/migrations/20250225000002_create_monthly_insights.sql`
+- `supabase/migrations/20250225000003_create_ai_usage_metrics.sql`
 
 **Apply migrations**: See `supabase/migrations/README.md`
 
@@ -369,10 +371,8 @@ supabase/migrations/
 
 ## 📚 References
 
-- [Feature Specification](../../../specs/011-ai-insights/spec.md)
-- [Implementation Plan](../../../specs/011-ai-insights/plan.md)
-- [Task List](../../../specs/011-ai-insights/tasks.md)
-- [CLAUDE.md](../../../CLAUDE.md) - Project standards
+- [CLAUDE.md](../../../CLAUDE.md) - Project standards and conventions
+- [Supabase Migrations](../../../supabase/migrations/) - Database schema updates
 
 ---
 

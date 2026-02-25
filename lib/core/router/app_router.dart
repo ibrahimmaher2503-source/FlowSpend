@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/supabase_client.dart';
 import '../../features/manage/screens/manage_screen.dart';
 import '../../features/analytics/screens/analytics_screen.dart';
 import '../../features/auth/screens/forgot_password_screen.dart';
@@ -14,7 +15,6 @@ import '../../features/impulse_buy/screens/impulse_buy_screen.dart';
 import '../../features/ai_insights/screens/ai_insights_screen.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import 'app_routes.dart';
-import 'route_guards.dart';
 
 // Placeholder widget for testing routing
 class PlaceholderScreen extends StatelessWidget {
@@ -30,6 +30,33 @@ class PlaceholderScreen extends StatelessWidget {
   }
 }
 
+// Public routes that don't require authentication
+const _publicRoutes = [
+  AppRoutes.login,
+  AppRoutes.register,
+  AppRoutes.forgotPassword,
+  AppRoutes.resetPassword,
+];
+
+/// Auth guard that checks Supabase session
+String? _authGuard(BuildContext context, GoRouterState state) {
+  final location = state.matchedLocation;
+  final isPublicRoute = _publicRoutes.contains(location);
+  final authenticated = isAuthenticated; // from supabase_client.dart
+
+  // Unauthenticated user trying to access protected route
+  if (!authenticated && !isPublicRoute) {
+    return AppRoutes.login;
+  }
+
+  // Authenticated user trying to visit public routes — send home
+  if (authenticated && isPublicRoute) {
+    return AppRoutes.home;
+  }
+
+  return null;
+}
+
 class AppRouter {
   static final GlobalKey<NavigatorState> rootNavigatorKey =
       GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -40,7 +67,7 @@ class AppRouter {
     navigatorKey: rootNavigatorKey,
     initialLocation: AppRoutes.home,
     debugLogDiagnostics: true,
-    redirect: authGuard,
+    redirect: _authGuard,
     routes: [
       // ----- Auth & Onboarding -----
       GoRoute(
@@ -109,22 +136,6 @@ class AppRouter {
             ),
           ),
           GoRoute(
-            path: AppRoutes.shoppingList,
-            pageBuilder: (context, state) => fadeSlideTransition(
-              context,
-              state,
-              const ShoppingListScreen(),
-            ),
-          ),
-          GoRoute(
-            path: AppRoutes.impulseBuy,
-            pageBuilder: (context, state) => fadeSlideTransition(
-              context,
-              state,
-              const ImpulseBuyScreen(),
-            ),
-          ),
-          GoRoute(
             path: AppRoutes.settings,
             pageBuilder: (context, state) => fadeSlideTransition(
               context,
@@ -135,14 +146,32 @@ class AppRouter {
         ],
       ),
 
-      // ----- Specific Screens -----
+      // ----- Specific Screens (Full screen, outside bottom nav) -----
       GoRoute(
         path: AppRoutes.addTransaction,
-        parentNavigatorKey: rootNavigatorKey, // Full screen, outside bottom nav
+        parentNavigatorKey: rootNavigatorKey,
         pageBuilder: (context, state) => slideUpTransition(
           context,
           state,
           const PlaceholderScreen(title: 'Add Transaction'),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.shoppingList,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) => fadeSlideTransition(
+          context,
+          state,
+          const ShoppingListScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.impulseBuy,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) => fadeSlideTransition(
+          context,
+          state,
+          const ImpulseBuyScreen(),
         ),
       ),
       GoRoute(

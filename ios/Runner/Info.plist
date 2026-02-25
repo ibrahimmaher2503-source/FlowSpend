@@ -61,6 +61,11 @@
 	<key>NSCameraUsageDescription</key>
 	<string>FlowSpend needs camera access to scan receipts for expense tracking</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>FlowSpend needs photo library access to analyze receipt images</string>
+	<string>FlowSpend needs photo library access to select and analyze receipt images for expense tracking</string>
+	<!-- Location permissions for transaction geo-tagging -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>FlowSpend needs location access to automatically tag transaction locations</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>FlowSpend needs location access to automatically tag transaction locations</string>
 </dict>
 </plist>
